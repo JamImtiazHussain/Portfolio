@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jam Imtiaz Hussain — AI Undergraduate</title>
+<meta name="description" content="Jam Imtiaz Hussain — AI undergraduate at SZABIST, Karachi. Seeking internships in Machine Learning & Generative AI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #F3F4FA;
+    --bg-panel: #FFFFFF;
+    --ink: #1C1F2E;
+    --ink-soft: #565B72;
+    --accent: #4C4DFF;
+    --accent-soft: #E7E7FF;
+    --line: #DBDDEA;
+    --mono-tag-bg: #EFEFFB;
+  }
+  *{ box-sizing: border-box; margin:0; padding:0; }
+  html{ scroll-behavior: smooth; }
+  body{
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a{ color: var(--accent); text-decoration: none; }
+  a:focus-visible, button:focus-visible{
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  ::selection{ background: var(--accent-soft); }
+
+  .wrap{
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(243,244,250,0.85);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    padding-top: 16px; padding-bottom: 16px;
+  }
+  .brand{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700; font-size: 1rem; letter-spacing: -0.01em;
+  }
+  .navlinks{ display:flex; gap: 24px; font-size: 0.9rem; color: var(--ink-soft); }
+  .navlinks a{ color: var(--ink-soft); }
+  .navlinks a:hover{ color: var(--accent); }
+
+  /* ---------- HERO ---------- */
+  header.hero{
+    position: relative;
+    padding: 96px 0 80px;
+    overflow: hidden;
+  }
+  .node-field{
+    position: absolute;
+    top: -40px; right: -80px;
+    width: 420px; height: 420px;
+    opacity: 0.55;
+    pointer-events: none;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-radius: 100px;
+    padding: 6px 14px;
+    margin-bottom: 28px;
+  }
+  .eyebrow .dot{
+    width:6px; height:6px; border-radius:50%;
+    background: var(--accent);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse{ 0%,100%{ opacity:1; } 50%{ opacity:0.3; } }
+
+  h1{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: clamp(2.3rem, 5.5vw, 3.6rem);
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+    max-width: 12ch;
+  }
+  .tagline{
+    margin-top: 20px;
+    font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+    color: var(--ink-soft);
+    max-width: 34ch;
+  }
+  .tagline strong{ color: var(--ink); font-weight: 600; }
+
+  .hero-meta{
+    margin-top: 32px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+  }
+
+  .cta-row{
+    margin-top: 36px;
+    display:flex; gap: 14px; flex-wrap: wrap;
+  }
+  .btn{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 0.92rem;
+    padding: 12px 22px;
+    border-radius: 8px;
+    display:inline-flex; align-items:center; gap: 8px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn-primary{
+    background: var(--ink);
+    color: #fff;
+  }
+  .btn-primary:hover{ transform: translateY(-2px); box-shadow: 0 8px 20px rgba(28,31,46,0.18); }
+  .btn-ghost{
+    border: 1px solid var(--line);
+    color: var(--ink);
+    background: var(--bg-panel);
+  }
+  .btn-ghost:hover{ border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+  /* ---------- SECTIONS ---------- */
+  section{ padding: 64px 0; border-top: 1px solid var(--line); }
+  .label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin-bottom: 18px;
+  }
+  h2{
+    font-family:'Space Grotesk', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    margin-bottom: 18px;
+    letter-spacing: -0.01em;
+  }
+  .about-text{
+    font-size: 1.05rem;
+    color: var(--ink-soft);
+    max-width: 62ch;
+  }
+  .about-facts{
+    margin-top: 28px;
+    display:flex; flex-wrap:wrap; gap: 12px;
+  }
+  .fact{
+    border: 1px solid var(--line);
+    background: var(--bg-panel);
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+  }
+  .fact b{ color: var(--ink); font-weight: 600; }
+
+  /* ---------- SKILLS ---------- */
+  .skill-groups{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+  }
+  .skill-group h3{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-soft);
+    margin-bottom: 12px;
+  }
+  .tag-row{ display:flex; flex-wrap: wrap; gap: 8px; }
+  .tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 0.82rem;
+    background: var(--mono-tag-bg);
+    color: var(--ink);
+    border-radius: 6px;
+    padding: 6px 10px;
+    border: 1px solid var(--line);
+  }
+
+  /* ---------- PROJECTS POINTER ---------- */
+  .proj-card{
+    border: 1px solid var(--line);
+    background: var(--bg-panel);
+    border-radius: 12px;
+    padding: 28px;
+    display:flex; align-items:center; justify-content:space-between; gap: 20px;
+    flex-wrap: wrap;
+  }
+  .proj-card p{ color: var(--ink-soft); font-size: 0.95rem; max-width: 46ch; }
+  .proj-card h3{
+    font-family:'Space Grotesk', sans-serif;
+    font-size: 1.15rem;
+    margin-bottom: 6px;
+  }
+
+  /* ---------- CONTACT ---------- */
+  .contact-grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+  }
+  .contact-card{
+    border: 1px solid var(--line);
+    background: var(--bg-panel);
+    border-radius: 10px;
+    padding: 18px 20px;
+  }
+  .contact-card .label-small{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-soft);
+    margin-bottom: 6px;
+  }
+  .contact-card .value{
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--ink);
+    word-break: break-word;
+  }
+  .contact-card a.value:hover{ color: var(--accent); }
+
+  footer{
+    padding: 40px 0 60px;
+    text-align:center;
+    color: var(--ink-soft);
+    font-size: 0.85rem;
+  }
+
+  @media (max-width: 560px){
+    .navlinks{ display:none; }
+    header.hero{ padding: 64px 0 56px; }
+    .node-field{ display:none; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .eyebrow .dot{ animation: none; }
+    html{ scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">Jam Imtiaz Hussain</div>
+    <div class="navlinks">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <svg class="node-field" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <g stroke="#4C4DFF" stroke-width="1" opacity="0.35">
+      <line x1="60" y1="80" x2="180" y2="60"/>
+      <line x1="180" y1="60" x2="300" y2="110"/>
+      <line x1="60" y1="80" x2="140" y2="190"/>
+      <line x1="180" y1="60" x2="140" y2="190"/>
+      <line x1="300" y1="110" x2="260" y2="220"/>
+      <line x1="140" y1="190" x2="260" y2="220"/>
+      <line x1="140" y1="190" x2="120" y2="310"/>
+      <line x1="260" y1="220" x2="230" y2="330"/>
+      <line x1="120" y1="310" x2="230" y2="330"/>
+      <line x1="300" y1="110" x2="340" y2="230"/>
+      <line x1="260" y1="220" x2="340" y2="230"/>
+    </g>
+    <g fill="#4C4DFF">
+      <circle cx="60" cy="80" r="5"/>
+      <circle cx="180" cy="60" r="4"/>
+      <circle cx="300" cy="110" r="5"/>
+      <circle cx="140" cy="190" r="6"/>
+      <circle cx="260" cy="220" r="5"/>
+      <circle cx="120" cy="310" r="4"/>
+      <circle cx="230" cy="330" r="5"/>
+      <circle cx="340" cy="230" r="4"/>
+    </g>
+  </svg>
+
+  <div class="wrap">
+    <div class="eyebrow"><span class="dot"></span>Open to internships</div>
+    <h1>Jam Imtiaz Hussain</h1>
+    <p class="tagline"><strong>Building AI solutions</strong> that solve real-world problems.</p>
+    <div class="hero-meta">BSAI (Artificial Intelligence) — SZABIST, Karachi</div>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="mailto:jamdahar777@gmail.com">Get in touch</a>
+      <a class="btn btn-ghost" href="https://github.com/JamImtiazHussain" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/jam-imtiaz-hussain-b77470339" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="label">About</div>
+    <h2>A little about me</h2>
+    <p class="about-text">AI undergraduate passionate about building intelligent applications using machine learning and generative AI. Focused on creating practical solutions through real-world projects, while continuously learning and growing.</p>
+    <div class="about-facts">
+      <div class="fact">🎓 <b>BSAI</b> — SZABIST, Karachi</div>
+      <div class="fact">🎯 Looking for <b>AI/ML internships</b></div>
+      <div class="fact">📍 Karachi, Pakistan</div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="label">Skills</div>
+    <h2>What I work with</h2>
+    <div class="skill-groups">
+      <div class="skill-group">
+        <h3>Languages</h3>
+        <div class="tag-row">
+          <span class="tag">Python</span>
+          <span class="tag">C</span>
+          <span class="tag">C++</span>
+          <span class="tag">Java</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>AI &amp; Data</h3>
+        <div class="tag-row">
+          <span class="tag">Machine Learning</span>
+          <span class="tag">Data Analysis</span>
+          <span class="tag">MySQL / Databases</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Core</h3>
+        <div class="tag-row">
+          <span class="tag">Problem Solving</span>
+          <span class="tag">Communication</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="label">Projects</div>
+    <div class="proj-card">
+      <div>
+        <h3>7 live projects, all in my CV</h3>
+        <p>Live demo links and write-ups for each project are listed in my resume — happy to walk through any of them in an interview.</p>
+      </div>
+      <a class="btn btn-ghost" href="https://github.com/JamImtiazHussain" target="_blank" rel="noopener">View GitHub ↗</a>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="label">Contact</div>
+    <h2>Let's talk</h2>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="label-small">Email</div>
+        <a class="value" href="mailto:jamdahar777@gmail.com">jamdahar777@gmail.com</a>
+      </div>
+      <div class="contact-card">
+        <div class="label-small">Phone</div>
+        <a class="value" href="tel:+923042073503">0304&nbsp;2073503</a>
+      </div>
+      <div class="contact-card">
+        <div class="label-small">LinkedIn</div>
+        <a class="value" href="https://www.linkedin.com/in/jam-imtiaz-hussain-b77470339" target="_blank" rel="noopener">/jam-imtiaz-hussain ↗</a>
+      </div>
+      <div class="contact-card">
+        <div class="label-small">GitHub</div>
+        <a class="value" href="https://github.com/JamImtiazHussain" target="_blank" rel="noopener">/JamImtiazHussain ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Jam Imtiaz Hussain — Built with care, one project at a time.
+</footer>
+
+</body>
+</html>
